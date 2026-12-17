@@ -1,0 +1,73 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "ticker": { "type": "string" },
+      "cik": { "type": "string" },
+      "companyName": { "type": "string" },
+      "sicDescription": { "type": ["string", "null"] },
+      "exchanges": { "type": "array", "items": { "type": "string" } },
+      "fiscalYearEnd": { "type": ["string", "null"] },
+      "latestAnnualPeriod": { "type": ["string", "null"] },
+      "annualRevenueUsd": { "type": ["number", "null"] },
+      "annualNetIncomeUsd": { "type": ["number", "null"] },
+      "annualOperatingIncomeUsd": { "type": ["number", "null"] },
+      "revenueYoYPct": { "type": ["number", "null"] },
+      "netIncomeYoYPct": { "type": ["number", "null"] },
+      "netProfitMarginPct": { "type": ["number", "null"] },
+      "dilutedEpsUsd": { "type": ["number", "null"] },
+      "cashAndEquivalentsUsd": { "type": ["number", "null"] },
+      "totalAssetsUsd": { "type": ["number", "null"] },
+      "totalLiabilitiesUsd": { "type": ["number", "null"] },
+      "stockholdersEquityUsd": { "type": ["number", "null"] },
+      "recentFilingsCount": { "type": ["integer", "null"] },
+      "latest10KUrl": { "type": ["string", "null"] },
+      "latest8KUrl": { "type": ["string", "null"] },
+      "recentFilings": { "type": "array" },
+      "form": { "type": ["string", "null"] },
+      "filingDate": { "type": ["string", "null"] },
+      "documentUrl": { "type": ["string", "null"] },
+      "status": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "SEC EDGAR Financial & Filings Overview",
+      "transformation": {
+        "fields": [
+          "ticker",
+          "companyName",
+          "sicDescription",
+          "latestAnnualPeriod",
+          "annualRevenueUsd",
+          "revenueYoYPct",
+          "annualNetIncomeUsd",
+          "netProfitMarginPct",
+          "dilutedEpsUsd",
+          "cashAndEquivalentsUsd",
+          "latest10KUrl",
+          "latest8KUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ticker": { "label": "Ticker", "format": "text" },
+          "companyName": { "label": "Company", "format": "text" },
+          "sicDescription": { "label": "Industry (SIC)", "format": "text" },
+          "latestAnnualPeriod": { "label": "FY Period", "format": "text" },
+          "annualRevenueUsd": { "label": "Annual Revenue ($)", "format": "number" },
+          "revenueYoYPct": { "label": "Rev YoY (%)", "format": "number" },
+          "annualNetIncomeUsd": { "label": "Net Income ($)", "format": "number" },
+          "netProfitMarginPct": { "label": "Net Margin (%)", "format": "number" },
+          "dilutedEpsUsd": { "label": "Diluted EPS ($)", "format": "number" },
+          "cashAndEquivalentsUsd": { "label": "Cash ($)", "format": "number" },
+          "latest10KUrl": { "label": "Latest 10-K", "format": "link" },
+          "latest8KUrl": { "label": "Latest 8-K", "format": "link" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "SEC EDGAR Financials & Filings Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Extraction Mode",
+      "type": "string",
+      "description": "Choose 'company_intel' for 1 comprehensive record per ticker (profile + GAAP XBRL financials + recent filings) or 'filings_only' for 1 flat record per matching SEC filing.",
+      "enum": [
+        "company_intel",
+        "filings_only"
+      ],
+      "enumTitles": [
+        "Company Financial Snapshot + Filings (1 row / ticker)",
+        "Flat SEC Filings Feed (1 row / filing)"
+      ],
+      "default": "company_intel"
+    },
+    "tickers": {
+      "title": "Stock Tickers or CIKs",
+      "type": "array",
+      "description": "List of US stock tickers (e.g. NVDA, AAPL, MSFT, TSLA) or 10-digit SEC CIK numbers.",
+      "editor": "stringList",
+      "default": [
+        "NVDA",
+        "AAPL",
+        "MSFT"
+      ],
+      "prefill": [
+        "NVDA",
+        "AAPL",
+        "MSFT"
+      ]
+    },
+    "formTypes": {
+      "title": "SEC Form Types to Include",
+      "type": "array",
+      "description": "Filter recent filings by SEC form code (e.g. 10-K, 10-Q, 8-K, 4, 13F-HR, DEF 14A, S-1). Leave empty to include all forms.",
+      "editor": "stringList",
+      "default": [
+        "10-K",
+        "10-Q",
+        "8-K",
+        "4"
+      ],
+      "prefill": [
+        "10-K",
+        "10-Q",
+        "8-K",
+        "4"
+      ]
+    },
+    "maxFilingsPerCompany": {
+      "title": "Max Filings per Company",
+      "type": "integer",
+      "description": "Maximum number of matching recent SEC filings to return per company (1-50).",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10
+    },
+    "includeXbrlFinancials": {
+      "title": "Include GAAP XBRL Financials",
+      "type": "boolean",
+      "description": "Fetch audited US-GAAP XBRL revenue, net income, cash, assets, EPS, YoY growth, and profit margin (applies in company_intel mode).",
+      "default": true
+    }
+  },
+  "required": [
+    "tickers"
+  ]
+}

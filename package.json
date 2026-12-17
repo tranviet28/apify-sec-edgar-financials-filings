@@ -1,0 +1,28 @@
+{
+  "name": "apify-sec-edgar-financials-filings",
+  "version": "1.0.0",
+  "description": "Extract structured US SEC EDGAR company profiles, GAAP XBRL financial metrics (Revenue, Net Income, EPS, YoY growth, margins), and direct links to 10-K, 10-Q, 8-K, and Form 4 insider filings by stock ticker or CIK.",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "cli": "node src/cli.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  },
+  "keywords": [
+    "apify-actor",
+    "sec-edgar",
+    "financial-data",
+    "10-k",
+    "8-k",
+    "form-4",
+    "xbrl",
+    "stocks",
+    "mcp"
+  ],
+  "author": "tranviet28",
+  "license": "MIT"
+}
